@@ -4,11 +4,7 @@
 #include <queue>
 #include <vector>
 using namespace std;
-<<<<<<< HEAD
 void emergencyMenu(EmergencyQueue& eq);
-=======
-
->>>>>>> e6e81197a53d54411a629d7ca13ee36b647aefa6
 struct EmergencyCase {
     int patientID;
     int priority; // 3 = Critical, 2 = Emergency, 1 = Normal
