@@ -1,0 +1,42 @@
+#include "../include/EmergencyQueue.h"
+#include <iostream>
+using namespace std;
+
+void EmergencyQueue::addToQueue(int patientID, int priority) {
+    EmergencyCase c;
+    c.patientID = patientID;
+    c.priority = priority;
+    queue.push(c);
+    cout << "Patient " << patientID << " added to emergency queue with priority " << priority << ".\n";
+}
+
+void EmergencyQueue::treatNextPatient() {
+    if (queue.empty()) {
+        cout << "No patients in the emergency queue.\n";
+        return;
+    }
+    EmergencyCase c = queue.top();
+    queue.pop();
+
+    string label = (c.priority == 3) ? "Critical" : (c.priority == 2) ? "Emergency" : "Normal";
+    cout << "Treating Patient ID " << c.patientID << " (" << label << ")\n";
+}
+
+void EmergencyQueue::displayQueue() const {
+    if (queue.empty()) {
+        cout << "Emergency queue is empty.\n";
+        return;
+    }
+    priority_queue<EmergencyCase> temp = queue; // copy so we don't destroy the real queue
+    cout << "\n--- Emergency Queue (next to be treated first) ---\n";
+    while (!temp.empty()) {
+        EmergencyCase c = temp.top();
+        temp.pop();
+        string label = (c.priority == 3) ? "Critical" : (c.priority == 2) ? "Emergency" : "Normal";
+        cout << "Patient ID: " << c.patientID << ", Priority: " << label << "\n";
+    }
+}
+
+bool EmergencyQueue::isEmpty() const {
+    return queue.empty();
+}
