@@ -4,7 +4,10 @@
 #include <vector>
 using namespace std;
 
+<<<<<<< HEAD
 void bedMenu(vector<Bed>& beds);
+=======
+>>>>>>> e6e81197a53d54411a629d7ca13ee36b647aefa6
 class Bed {
 private:
     int bedID;

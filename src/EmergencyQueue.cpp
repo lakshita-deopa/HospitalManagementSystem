@@ -2,6 +2,7 @@
 #include <iostream>
 using namespace std;
 
+<<<<<<< HEAD
 // Add to EmergencyQueue.cpp
 void emergencyMenu(EmergencyQueue& eq) {
     int choice;
@@ -28,6 +29,8 @@ void emergencyMenu(EmergencyQueue& eq) {
     } while (choice != 4);
 }
 
+=======
+>>>>>>> e6e81197a53d54411a629d7ca13ee36b647aefa6
 void EmergencyQueue::addToQueue(int patientID, int priority) {
     EmergencyCase c;
     c.patientID = patientID;

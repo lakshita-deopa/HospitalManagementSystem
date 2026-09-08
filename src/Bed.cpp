@@ -50,6 +50,7 @@ Bed* Bed::findBedByPatient(vector<Bed>& beds, int patientID) {
         if (b.isOccupied() && b.getPatientID() == patientID) return &b;
     }
     return nullptr;
+<<<<<<< HEAD
 }
 // Add to Bed.cpp
 void bedMenu(vector<Bed>& beds) {
@@ -85,4 +86,6 @@ void bedMenu(vector<Bed>& beds) {
             }
         }
     } while (choice != 4);
+=======
+>>>>>>> e6e81197a53d54411a629d7ca13ee36b647aefa6
 }
