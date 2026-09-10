@@ -1,6 +1,8 @@
 #ifndef DOCTOR_H
 #define DOCTOR_H
 
+#define DOCTOR_FILE "data/doctors.txt"
+
 #include "Person.h"
 #include <string>
 #include <vector>
@@ -20,16 +22,17 @@ public:
 
     void input();
     void display() override;
-       static vector<Doctor> loadDoctors();
-    // Overwrites data/doctors.txt with the given list of doctors.
+
+    static vector<Doctor> loadDoctors();
     static void saveDoctors(const vector<Doctor>& doctors);
- 
-    // ---- CRUD operations (each reads/writes data/doctors.txt) ----
+
     static void addDoctor();
     static void displayAllDoctors();
     static void searchDoctor(int id);
     static void updateDoctor(int id);
     static void deleteDoctor(int id);
 };
+
+void doctorMenu();
 
 #endif

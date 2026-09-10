@@ -4,7 +4,6 @@
 #include <vector>
 using namespace std;
 
-void bedMenu(vector<Bed>& beds);
 class Bed {
 private:
     int bedID;
@@ -26,5 +25,7 @@ public:
     static Bed* findAvailableBed(vector<Bed>& beds);
     static Bed* findBedByPatient(vector<Bed>& beds, int patientID);
 };
+
+void bedMenu(vector<Bed>& beds);
 
 #endif

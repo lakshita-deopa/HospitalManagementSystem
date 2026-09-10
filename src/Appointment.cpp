@@ -145,3 +145,42 @@ void Appointment::cancelAppointment(int appointmentID) {
  
     cout << "Appointment with ID " << appointmentID << " not found.\n";
 }
+void appointmentMenu(vector<Patient>& patients) {
+    int choice;
+    do {
+        cout << "\n===== APPOINTMENT MANAGEMENT =====\n"
+             << "1. Book Appointment\n"
+             << "2. View Appointments\n"
+             << "3. Cancel Appointment\n"
+             << "4. Back\n"
+             << "Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                int pid, did;
+                cout << "Enter Patient ID: "; cin >> pid;
+                Patient* p = Patient::searchPatient(patients, pid);
+                if (!p) { cout << "Patient not found.\n"; break; }
+
+                cout << "Enter Doctor ID: "; cin >> did;
+                vector<Doctor> doctors = Doctor::loadDoctors();
+                Doctor* foundDoc = nullptr;
+                for (Doctor& d : doctors) {
+                    if (d.getId() == did) { foundDoc = &d; break; }
+                }
+                if (!foundDoc) { cout << "Doctor not found.\n"; break; }
+
+                Appointment::bookAppointment(*p, *foundDoc);
+                break;
+            }
+            case 2: Appointment::viewAppointments(); break;
+            case 3: {
+                int id;
+                cout << "Enter Appointment ID: "; cin >> id;
+                Appointment::cancelAppointment(id);
+                break;
+            }
+        }
+    } while (choice != 4);
+}

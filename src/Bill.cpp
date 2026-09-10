@@ -146,3 +146,31 @@ void Bill::displayBill(int billID) {
 
     cout << "Bill with ID " << billID << " not found.\n";
 }
+void billingMenu(vector<Patient>& patients) {
+    int choice;
+    do {
+        cout << "\n===== BILLING =====\n"
+             << "1. Generate Bill\n"
+             << "2. View Bill\n"
+             << "3. Back\n"
+             << "Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                int pid;
+                cout << "Enter Patient ID: "; cin >> pid;
+                Patient* p = Patient::searchPatient(patients, pid);
+                if (!p) { cout << "Patient not found.\n"; break; }
+                Bill::generateBill(*p);
+                break;
+            }
+            case 2: {
+                int id;
+                cout << "Enter Bill ID: "; cin >> id;
+                Bill::displayBill(id);
+                break;
+            }
+        }
+    } while (choice != 3);
+}

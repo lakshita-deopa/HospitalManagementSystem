@@ -162,3 +162,21 @@ void Medicine::updateStock() {
 
     cout << "Medicine with ID " << id << " not found.\n";
 }
+void medicineMenu() {
+    int choice;
+    do {
+        cout << "\n===== MEDICINE INVENTORY =====\n"
+             << "1. Add Medicine\n"
+             << "2. View Medicines\n"
+             << "3. Update Stock\n"
+             << "4. Back\n"
+             << "Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: Medicine::addMedicine(); break;
+            case 2: Medicine::displayMedicine(); break;
+            case 3: Medicine::updateStock(); break;
+        }
+    } while (choice != 4);
+}

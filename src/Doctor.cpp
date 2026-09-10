@@ -79,6 +79,43 @@ void Doctor::saveDoctors(const vector<Doctor>& doctors) {
  
     file.close();
 }
+void doctorMenu() {
+    int choice;
+    do {
+        cout << "\n===== DOCTOR MANAGEMENT =====\n"
+             << "1. Add Doctor\n"
+             << "2. View Doctors\n"
+             << "3. Search Doctor\n"
+             << "4. Update Doctor\n"
+             << "5. Delete Doctor\n"
+             << "6. Back\n"
+             << "Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: Doctor::addDoctor(); break;
+            case 2: Doctor::displayAllDoctors(); break;
+            case 3: {
+                int id;
+                cout << "Enter ID: "; cin >> id;
+                Doctor::searchDoctor(id);
+                break;
+            }
+            case 4: {
+                int id;
+                cout << "Enter ID: "; cin >> id;
+                Doctor::updateDoctor(id);
+                break;
+            }
+            case 5: {
+                int id;
+                cout << "Enter ID: "; cin >> id;
+                Doctor::deleteDoctor(id);
+                break;
+            }
+        }
+    } while (choice != 6);
+}
  
 // ---------------------------------------------------------------------
 // CRUD operations

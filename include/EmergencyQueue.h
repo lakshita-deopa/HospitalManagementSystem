@@ -4,7 +4,7 @@
 #include <queue>
 #include <vector>
 using namespace std;
-void emergencyMenu(EmergencyQueue& eq);
+
 struct EmergencyCase {
     int patientID;
     int priority; // 3 = Critical, 2 = Emergency, 1 = Normal
@@ -25,5 +25,7 @@ public:
     void displayQueue() const;
     bool isEmpty() const;
 };
+
+void emergencyMenu(EmergencyQueue& eq);
 
 #endif
